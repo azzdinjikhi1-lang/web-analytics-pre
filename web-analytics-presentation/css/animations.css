@@ -1,0 +1,104 @@
+/* ═══════════ ANIMATIONS — entrance reveals & ambient motion ═══════════ */
+
+/* Reveal system: elements with class .r rise in when slide activates.
+   Delay via inline --d custom property. */
+@keyframes rise{
+  from{opacity:0;transform:translateY(26px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes riseSoft{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes slideLeft{
+  from{opacity:0;transform:translateX(-30px)}
+  to{opacity:1;transform:translateX(0)}
+}
+@keyframes popIn{
+  0%{opacity:0;transform:scale(.7) rotate(-4deg)}
+  70%{transform:scale(1.05) rotate(1deg)}
+  100%{opacity:1;transform:scale(1) rotate(0)}
+}
+@keyframes growRight{
+  from{opacity:0;transform:scaleX(.35)}
+  to{opacity:1;transform:scaleX(1)}
+}
+@keyframes growUp{
+  from{opacity:0;transform:scaleY(.55);transform-origin:bottom}
+  to{opacity:1;transform:scaleY(1);transform-origin:bottom}
+}
+
+/* default state (hidden until slide active) */
+.r{opacity:0}
+.slide.is-active .r{
+  animation:rise .75s var(--ease-out) forwards;
+  animation-delay:var(--d,0s);
+}
+
+/* typographic focus for the cover */
+.slide.is-active .cover-title__line{animation-name:slideLeft;animation-duration:.9s}
+.slide.is-active .cover-question{animation-name:popIn;animation-duration:.7s}
+.slide.is-active .plat-badge{animation-name:popIn;animation-duration:.65s}
+.slide.is-active .flow__arrow{animation-name:riseSoft;animation-duration:.5s}
+.slide.is-active .funnel__band{animation-name:growRight;animation-duration:.8s}
+.slide.is-active .funnel__band--3{animation-name:growUp;animation-duration:.7s}
+.slide.is-active .shot{animation-name:riseSoft;animation-duration:.8s}
+.slide.is-active .merci{animation-name:popIn;animation-duration:.85s}
+
+/* ─────────── ambient decorative motion ─────────── */
+@keyframes floatY{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-14px)}
+}
+@keyframes floatY2{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(12px)}
+}
+@keyframes slowSpin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@keyframes starSpin{
+  0%,85%,100%{transform:rotate(0deg) scale(1)}
+  92%{transform:rotate(20deg) scale(1.15)}
+}
+@keyframes blobMorph{
+  0%,100%{border-radius:30% 70% 70% 30% / 30% 30% 70% 70%}
+  50%{border-radius:70% 30% 30% 70% / 60% 40% 60% 40%}
+}
+@keyframes pulseSoft{
+  0%,100%{box-shadow:0 0 0 0 rgba(243,107,53,.35)}
+  50%{box-shadow:0 0 0 10px rgba(243,107,53,0)}
+}
+
+.r-deco{opacity:0}
+.slide.is-active .r-deco{animation:popIn .8s var(--ease-out) forwards;animation-delay:var(--d,.4s)}
+
+.slide.is-active .deco-arch{animation:popIn .8s var(--ease-out) forwards, blobMorph 14s ease-in-out 1s infinite, floatY 9s ease-in-out 1.2s infinite;animation-delay:var(--d,.4s),1.4s,1.4s}
+.slide.is-active .deco-circle{animation:popIn .8s var(--ease-out) forwards, floatY2 11s ease-in-out 1.4s infinite;animation-delay:var(--d,.5s),1.6s}
+.slide.is-active .deco-ring{animation:popIn .8s var(--ease-out) forwards, slowSpin 36s linear 1.6s infinite;animation-delay:var(--d,.6s),1.8s}
+.slide.is-active .deco-dots,
+.slide.is-active .deco-dotgrid{animation:riseSoft .9s var(--ease-out) forwards, floatY 12s ease-in-out 1.6s infinite;animation-delay:var(--d,.7s),2s}
+.slide.is-active .deco-halfcircle{animation:riseSoft .9s var(--ease-out) forwards;animation-delay:var(--d,.6s)}
+.slide.is-active .cover-title .star{animation:starSpin 6s ease-in-out 1.4s infinite}
+
+/* flow step glow on the accent card */
+.slide.is-active .flow__step--accent{animation:rise .75s var(--ease-out) forwards, pulseSoft 3.2s ease-in-out 1.6s infinite;animation-delay:var(--d,.74s),1.8s}
+
+/* progress bar shimmer */
+@keyframes shimmer{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+
+/* hover micro-interactions on nav */
+.navbtn--next::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(243,107,53,.4);animation:none}
+.navbtn--next{position:relative}
+.navbtn--next::after{animation:pulseSoft 2.6s ease-in-out infinite}
+
+/* respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:0s !important;transition-duration:.001s !important}
+  .r,.r-deco{opacity:1 !important}
+  .slide{transition:none}
+}

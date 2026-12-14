@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Analytics — GA4, Matomo &amp; Adobe Analytics | EST Kelâa des Sraghna</title>
+<meta name="description" content="Présentation académique interactive : découvrir et comparer les plateformes d'analyse Web GA4, Matomo et Adobe Analytics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- ══════════ PROGRESS + CHROME ══════════ -->
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<header class="chrome chrome--top">
+  <div class="chrome__brand" aria-hidden="true">
+    <span class="brand-dot"></span>
+    <span class="chrome__brandtext">WEB ANALYTICS<i>·</i>EST KSR</span>
+  </div>
+  <div class="chrome__tools">
+    <button class="toolbtn" id="notesToggle" type="button" aria-pressed="false" title="Notes présentateur (N)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h14v16l-3-2-3 2-3-2-3 2V4z"/><path d="M9 9h6M9 13h4"/></svg>
+      <span>Notes</span>
+    </button>
+    <button class="toolbtn" id="fullscreenToggle" type="button" title="Plein écran (F)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <span>Plein écran</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ DECK ══════════ -->
+<main class="deck" id="deck" aria-live="polite">
+
+<!-- ─────────── SLIDE 01 · COUVERTURE ─────────── -->
+<section class="slide slide--cover is-active" id="s01" data-title="Couverture" data-kicker="00 · Couverture">
+  <div class="slide__inner">
+    <p class="cover-eyebrow r" style="--d:.05s">École Supérieure de Technologie de Kelâa des Sraghna <span class="sep">·</span> Université Cadi Ayyad</p>
+    <h1 class="cover-title">
+      <span class="r cover-title__line" style="--d:.12s">WEB</span>
+      <span class="r cover-title__line cover-title__line--outline" style="--d:.22s">ANALYTICS<span class="star" aria-hidden="true">✱</span></span>
+    </h1>
+    <p class="cover-sub r" style="--d:.34s">Découvrir et comparer <strong>GA4</strong>, <strong>Matomo</strong> &amp; <strong>Adobe Analytics</strong>.</p>
+    <div class="cover-question r" style="--d:.46s">
+      <span class="cover-question__label">Question de recherche</span>
+      <p>«&nbsp;Comment les plateformes d'analyse Web présentent-elles les données d'<em>audience</em>, d'<em>engagement</em> et de <em>conversion</em>&nbsp;?&nbsp;»</p>
+    </div>
+    <div class="cover-meta r" style="--d:.58s">
+      <div class="cover-meta__cell"><span class="meta-label">Filière</span><span class="meta-value">Bachelor — Sciences des Données</span></div>
+      <div class="cover-meta__cell"><span class="meta-label">Année universitaire</span><span class="meta-value">2026 – 2027</span></div>
+      <div class="cover-meta__cell"><span class="meta-label">Réalisé par</span><span class="meta-value"><span class="editable" contenteditable="true" spellcheck="false">Prénom NOM</span> · <span class="editable" contenteditable="true" spellcheck="false">Prénom NOM</span> · <span class="editable" contenteditable="true" spellcheck="false">Prénom NOM</span></span></div>
+      <div class="cover-meta__cell"><span class="meta-label">Encadré par</span><span class="meta-value"><span class="editable" contenteditable="true" spellcheck="false">Nom de l'enseignant·e</span></span></div>
+    </div>
+  </div>
+  <div class="deco" aria-hidden="true">
+    <div class="deco-arch r-deco" style="--d:.3s"></div>
+    <div class="deco-circle r-deco" style="--d:.5s"></div>
+    <div class="deco-dots r-deco" style="--d:.7s"></div>
+    <div class="deco-ring r-deco" style="--d:.6s"></div>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 02 · INTRODUCTION ─────────── -->
+<section class="slide slide--intro" id="s02" data-title="Introduction" data-kicker="01 · Introduction">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">01 · Introduction</p>
+      <h2 class="r" style="--d:.12s">Pourquoi l'analyse&nbsp;Web&nbsp;?</h2>
+      <p class="lede r" style="--d:.2s">Chaque visite laisse des traces mesurables. Les plateformes transforment ces traces en <strong>indicateurs</strong> — et les indicateurs en <strong>décisions</strong>.</p>
+    </div>
+    <div class="flow" role="list">
+      <div class="flow__step r" style="--d:.32s" role="listitem"><span class="flow__num">1</span><span class="flow__label">Visiteurs</span><span class="flow__hint">d'où viennent-ils&nbsp;?</span></div>
+      <div class="flow__arrow r" style="--d:.40s" aria-hidden="true">→</div>
+      <div class="flow__step r" style="--d:.46s" role="listitem"><span class="flow__num">2</span><span class="flow__label">Interactions</span><span class="flow__hint">que font-ils&nbsp;?</span></div>
+      <div class="flow__arrow r" style="--d:.54s" aria-hidden="true">→</div>
+      <div class="flow__step r" style="--d:.60s" role="listitem"><span class="flow__num">3</span><span class="flow__label">Conversions</span><span class="flow__hint">achètent-ils&nbsp;?</span></div>
+      <div class="flow__arrow r" style="--d:.68s" aria-hidden="true">→</div>
+      <div class="flow__step flow__step--accent r" style="--d:.74s" role="listitem"><span class="flow__num">4</span><span class="flow__label">Décisions</span><span class="flow__hint">que fait l'entreprise&nbsp;?</span></div>
+    </div>
+    <div class="intro-cards">
+      <article class="icard r" style="--d:.86s"><span class="icard__num">A</span><h3>Mesurer l'audience</h3><p>Visiteurs, sessions, sources de trafic — la cartographie de l'audience réelle du site.</p></article>
+      <article class="icard icard--tint r" style="--d:.94s"><span class="icard__num">B</span><h3>Lire l'engagement</h3><p>Pages vues, événements, durée — la manière dont le contenu est réellement consommé.</p></article>
+      <article class="icard r" style="--d:1.02s"><span class="icard__num">C</span><h3>Prouver la conversion</h3><p>Paniers et achats — le lien direct entre le site et le chiffre d'affaires.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 03 · PROBLÉMATIQUE & OBJECTIFS ─────────── -->
+<section class="slide slide--prob" id="s03" data-title="Problématique & Objectifs" data-kicker="02 · Problématique">
+  <div class="slide__inner">
+    <div class="prob-left">
+      <p class="kicker r" style="--d:.05s">02 · Problématique &amp; objectifs</p>
+      <h2 class="sr-only">Problématique et objectifs</h2>
+      <blockquote class="question r" style="--d:.16s">
+        <span class="question__mark" aria-hidden="true">«</span>
+        Comment les plateformes d'analyse Web présentent-elles les données d'<strong>audience</strong>, d'<strong>engagement</strong> et de <strong>conversion</strong>&nbsp;?
+        <span class="question__mark question__mark--close" aria-hidden="true">»</span>
+      </blockquote>
+      <p class="prob-note r" style="--d:.3s">Une seule question, trois plateformes, <strong>un même scénario e-commerce</strong> pour une comparaison fidèle.</p>
+    </div>
+    <div class="prob-right">
+      <ol class="goals">
+        <li class="goal r" style="--d:.4s"><span class="goal__num">01</span><span class="goal__text">Découvrir trois plateformes d'analyse Web</span></li>
+        <li class="goal r" style="--d:.48s"><span class="goal__num">02</span><span class="goal__text">Comparer leurs approches sur un scénario identique</span></li>
+        <li class="goal r" style="--d:.56s"><span class="goal__num">03</span><span class="goal__text">Explorer les données d'audience et d'engagement</span></li>
+        <li class="goal r" style="--d:.64s"><span class="goal__num">04</span><span class="goal__text">Comprendre le suivi des objectifs et conversions</span></li>
+        <li class="goal goal--accent r" style="--d:.72s"><span class="goal__num">05</span><span class="goal__text">Identifier avantages et limites de chacune</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="deco" aria-hidden="true"><div class="deco-halfcircle r-deco" style="--d:.5s"></div><div class="deco-dotgrid r-deco" style="--d:.7s"></div></div>
+</section>
+
+<!-- ─────────── SLIDE 04 · SCÉNARIO COMMUN ─────────── -->
+<section class="slide slide--scenario" id="s04" data-title="Scénario commun" data-kicker="03 · Scénario">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">03 · Scénario commun</p>
+      <h2 class="r" style="--d:.12s">Une boutique en ligne, trois regards</h2>
+      <p class="lede r" style="--d:.2s">Un parcours d'achat fictif sert de <strong>terme de comparaison unique</strong> pour les trois plateformes.</p>
+    </div>
+    <div class="journey">
+      <div class="j-step r" style="--d:.34s"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><span class="j-label">Recherche Google</span><span class="j-dim">Acquisition</span></div>
+      <span class="j-arrow r" style="--d:.42s" aria-hidden="true">→</span>
+      <div class="j-step r" style="--d:.48s"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18"/></svg></span><span class="j-label">Visite du site</span><span class="j-dim">Acquisition</span></div>
+      <span class="j-arrow r" style="--d:.54s" aria-hidden="true">→</span>
+      <div class="j-step r" style="--d:.60s"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 4h10l2 5-7 11-7-11 2-5z"/><path d="M7 9h10"/></svg></span><span class="j-label">Consultation produit</span><span class="j-dim">Engagement</span></div>
+      <span class="j-arrow r" style="--d:.66s" aria-hidden="true">→</span>
+      <div class="j-step r" style="--d:.72s"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M3 4h2l2.5 11h11L21 7H6"/></svg></span><span class="j-label">Ajout au panier</span><span class="j-dim">Engagement</span></div>
+      <span class="j-arrow r" style="--d:.78s" aria-hidden="true">→</span>
+      <div class="j-step j-step--accent r" style="--d:.84s"><span class="j-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg></span><span class="j-label">Achat</span><span class="j-dim">Conversion</span></div>
+    </div>
+    <div class="funnel">
+      <div class="funnel__band funnel__band--1 r" style="--d:.94s"><span class="funnel__title">Acquisition</span><span class="funnel__desc">le trafic arrive — canaux, campagnes, moteurs de recherche</span><span class="funnel__chip">100&nbsp;% des visites</span></div>
+      <div class="funnel__band funnel__band--2 r" style="--d:1.04s"><span class="funnel__title">Engagement</span><span class="funnel__desc">le contenu est consommé — pages, événements, panier</span><span class="funnel__chip">visiteurs actifs</span></div>
+      <div class="funnel__band funnel__band--3 r" style="--d:1.14s"><span class="funnel__title">Conversion</span><span class="funnel__desc">l'objectif est atteint — commande validée</span><span class="funnel__chip">achats</span></div>
+    </div>
+    <p class="footnote r" style="--d:1.24s">Scénario fictif d'étude&nbsp;: support de comparaison — <strong>aucune donnée mesurée n'est présentée</strong>.</p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 05 · GOOGLE ANALYTICS 4 ─────────── -->
+<section class="slide slide--platform" id="s05" data-title="Google Analytics 4" data-kicker="04 · Plateforme 1/3">
+  <div class="slide__inner">
+    <div class="plat-head">
+      <div>
+        <p class="kicker r" style="--d:.05s">04 · Plateforme 1 / 3 <span class="flag flag--doc">Étude documentaire</span></p>
+        <h2 class="r" style="--d:.12s">Google Analytics&nbsp;4</h2>
+        <p class="lede r" style="--d:.2s">La mesure <strong>purement événementielle</strong> de Google&nbsp;: chaque interaction devient un événement, dans l'écosystème Google&nbsp;Ads &amp; BigQuery.</p>
+      </div>
+      <span class="plat-badge r" style="--d:.18s" aria-hidden="true">GA<span>4</span></span>
+    </div>
+    <div class="plat-body">
+      <figure class="shot shot--main r" style="--d:.32s" data-source="support.google.com/analytics/answer/10668965">
+        <img src="assets/screenshots/ga4-reports-overview.png" alt="Interface GA4 : vue d'ensemble des rapports (Reports snapshot) avec cartes d'audience et tableaux" loading="lazy" tabindex="0">
+        <figcaption><strong>Reports snapshot</strong> — vue d'ensemble des rapports <span class="shot__src">Centre d'aide officiel Google</span></figcaption>
+      </figure>
+      <div class="plat-side">
+        <figure class="shot shot--small r" style="--d:.44s" data-source="support.google.com/analytics/answer/10445879">
+          <img src="assets/screenshots/ga4-traffic-acquisition.png" alt="GA4 : table d'acquisition par canal par défaut de session avec utilisateurs et sessions" loading="lazy" tabindex="0">
+          <figcaption><strong>Traffic acquisition</strong> — sessions par canal <span class="shot__src">Centre d'aide Google</span></figcaption>
+        </figure>
+        <ul class="chips">
+          <li class="chip r" style="--d:.54s"><strong>Mesure événementielle</strong><span>page_view, click, purchase — paramètres personnalisés</span></li>
+          <li class="chip chip--tint r" style="--d:.62s"><strong>Dimensions &amp; métriques</strong><span>first user source/medium · Users, Engagement rate</span></li>
+          <li class="chip r" style="--d:.70s"><strong>Key events</strong><span>tout événement peut devenir une conversion</span></li>
+          <li class="chip chip--tint r" style="--d:.78s"><strong>Acquisition &amp; Engagement</strong><span>rapports pré-configurés + Explorations libres</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="plat-collect r" style="--d:.86s">Collecte&nbsp;: balise <code>gtag.js</code> / Google Tag Manager → flux de données (data streams) Web, iOS, Android par propriété.</p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 06 · MATOMO ─────────── -->
+<section class="slide slide--platform slide--platform--matomo" id="s06" data-title="Matomo Analytics" data-kicker="05 · Plateforme 2/3">
+  <div class="slide__inner">
+    <div class="plat-head">
+      <div>
+        <p class="kicker r" style="--d:.05s">05 · Plateforme 2 / 3 <span class="flag flag--pratique">Réalisation pratique</span></p>
+        <h2 class="r" style="--d:.12s">Matomo Analytics</h2>
+        <p class="lede r" style="--d:.2s">L'alternative <strong>open source</strong>&nbsp;: données hébergées sur votre serveur, <strong>privacy-first</strong>, rapports organisés en menus thématiques.</p>
+      </div>
+      <span class="plat-badge plat-badge--dark r" style="--d:.18s" aria-hidden="true">MA<span>T</span></span>
+    </div>
+    <div class="plat-body">
+      <figure class="shot shot--main r" style="--d:.32s" data-source="demo.matomo.cloud (démo officielle — exploration directe)">
+        <img src="assets/screenshots/matomo-dashboard.png" alt="Tableau de bord Matomo avec widgets visites en temps réel, carte des visiteurs et canaux" loading="lazy" tabindex="0">
+        <figcaption><strong>Tableau de bord</strong> — widgets personnalisables <span class="shot__src">Démo officielle demo.matomo.cloud</span></figcaption>
+      </figure>
+      <div class="plat-side">
+        <figure class="shot shot--small r" style="--d:.44s" data-source="demo.matomo.cloud (démo officielle — exploration directe)">
+          <img src="assets/screenshots/matomo-goals.png" alt="Matomo : aperçu des objectifs avec conversions, taux de conversion et revenu" loading="lazy" tabindex="0">
+          <figcaption><strong>Goals › Overview</strong> — conversions par objectif <span class="shot__src">Démo officielle</span></figcaption>
+        </figure>
+        <ul class="chips">
+          <li class="chip r" style="--d:.54s"><strong>Visitors &amp; Acquisition</strong><span>visites, canaux, moteurs, campagnes</span></li>
+          <li class="chip chip--tint r" style="--d:.62s"><strong>Actions &amp; Events</strong><span>pages, entrées/sorties, trackEvent()</span></li>
+          <li class="chip r" style="--d:.70s"><strong>Goals &amp; e-commerce</strong><span>objectifs manuels + commandes, paniers abandonnés</span></li>
+          <li class="chip chip--tint r" style="--d:.78s"><strong>Propriété des données</strong><span>auto-hébergement, RGPD, pas de données revendues</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="plat-collect r" style="--d:.86s">Collecte&nbsp;: balise JavaScript Matomo (ou tracking server-side) → données stockées <strong>chez vous</strong> ou dans le cloud Matomo.</p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 07 · ADOBE ANALYTICS ─────────── -->
+<section class="slide slide--platform slide--platform--adobe" id="s07" data-title="Adobe Analytics" data-kicker="06 · Plateforme 3/3">
+  <div class="slide__inner">
+    <div class="plat-head">
+      <div>
+        <p class="kicker r" style="--d:.05s">06 · Plateforme 3 / 3 <span class="flag flag--doc">Étude documentaire</span></p>
+        <h2 class="r" style="--d:.12s">Adobe Analytics</h2>
+        <p class="lede r" style="--d:.2s">L'<strong>atelier d'analyse</strong> des grandes entreprises&nbsp;: tout se construit à la main dans <strong>Analysis Workspace</strong> — tableaux libres, panneaux, visualisations.</p>
+      </div>
+      <span class="plat-badge plat-badge--adobe r" style="--d:.18s" aria-hidden="true">Aa</span>
+    </div>
+    <div class="plat-body">
+      <figure class="shot shot--main r" style="--d:.32s" data-source="experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/home">
+        <img src="assets/screenshots/adobe-workspace.png" alt="Analysis Workspace : nouveau projet avec rail de composants, panneau et table Freeform" loading="lazy" tabindex="0">
+        <figcaption><strong>Analysis Workspace</strong> — canevas d'un nouveau projet <span class="shot__src">Adobe Experience League</span></figcaption>
+      </figure>
+      <div class="plat-side">
+        <figure class="shot shot--small r" style="--d:.44s" data-source="experienceleague.adobe.com/en/docs/analytics/analyze/analysis-workspace/visualizations/freeform-table/freeform-table">
+          <img src="assets/screenshots/adobe-freeform.png" alt="Table Freeform Adobe Analytics avec colonnes comparatives Visits, Mobile Customers, Online Orders" loading="lazy" tabindex="0">
+          <figcaption><strong>Table Freeform</strong> — comparaison multi-segments <span class="shot__src">Adobe Experience League</span></figcaption>
+        </figure>
+        <ul class="chips">
+          <li class="chip r" style="--d:.54s"><strong>Dimensions &amp; métriques</strong><span>eVars, props, métriques calculées</span></li>
+          <li class="chip chip--tint r" style="--d:.62s"><strong>Segments</strong><span>Segment Builder&nbsp;: conteneurs Visiteur / Visite</span></li>
+          <li class="chip r" style="--d:.70s"><strong>Tables Freeform</strong><span>ventilations, comparaisons, visualisations liées</span></li>
+          <li class="chip chip--tint r" style="--d:.78s"><strong>Exploration avancée</strong><span>panneaux, attribution, Data Warehouse, API</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="plat-collect r" style="--d:.86s">Collecte&nbsp;: SDK Web Adobe Experience Platform / AppMeasurement → Adobe Experience Cloud (suites de rapports). <em>Produit sous licence — accès direct impossible.</em></p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 08 · COMPARAISON FONCTIONNELLE ─────────── -->
+<section class="slide slide--table" id="s08" data-title="Comparaison fonctionnelle" data-kicker="07 · Comparaison">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">07 · Comparaison fonctionnelle</p>
+      <h2 class="r" style="--d:.12s">Huit fonctions, trois philosophies</h2>
+    </div>
+    <div class="cmp-wrap r" style="--d:.26s">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th scope="col" class="cmp__func">Fonction</th>
+            <th scope="col"><span class="cmp__logo cmp__logo--ga4">GA4</span>Google Analytics 4</th>
+            <th scope="col"><span class="cmp__logo cmp__logo--matomo">MA</span>Matomo</th>
+            <th scope="col"><span class="cmp__logo cmp__logo--adobe">Aa</span>Adobe Analytics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Collecte des données</th>
+            <td>Flux de données <em>gtag / GTM</em>, propriété cloud Google, mesure événementielle</td>
+            <td>Balise JS <em>ou server-side</em>, auto-hébergement ou cloud, données chez vous</td>
+            <td><em>SDK Web AEP / AppMeasurement</em>, suites de rapports Experience Cloud</td>
+          </tr>
+          <tr>
+            <th scope="row">Suivi des événements</th>
+            <td>Tout est événement + événements automatiques et renforcés, paramètres libres</td>
+            <td><em>trackEvent()</em> Catégorie · Action · Nom + événements de contenu</td>
+            <td>Link tracking (clics, téléchargements) + <em>events</em> numérotés définis en Admin</td>
+          </tr>
+          <tr>
+            <th scope="row">Objectifs &amp; conversions</th>
+            <td><em>Key events</em>&nbsp;: événement marqué « conversion », compté par événement</td>
+            <td><em>Goals</em>&nbsp;: objectifs manuels + objectifs e-commerce (commande, panier)</td>
+            <td><em>Success events</em> configurés + entonnoirs e-commerce, attribution au choix</td>
+          </tr>
+          <tr>
+            <th scope="row">Dimensions</th>
+            <td>Prédéfinies (canal, appareil…) + personnalisées à portée <em>événement / utilisateur</em></td>
+            <td>Dimensions par module (pays, page URL, référent…) à portée <em>visite / action</em></td>
+            <td><em>eVars</em> (persistance réglable) + <em>props</em> (variables de trafic) très granulaires</td>
+          </tr>
+          <tr>
+            <th scope="row">Métriques</th>
+            <td>Users, Sessions, Engaged sessions, <em>Engagement rate</em>, Event count</td>
+            <td>Visits, Unique visitors, Actions, <em>Bounce rate</em>, Conversion rate, Revenue</td>
+            <td>Visits, Unique Visitors, Orders, Revenue + <em>métriques calculées</em> personnalisées</td>
+          </tr>
+          <tr>
+            <th scope="row">Segmentation</th>
+            <td>Segments d'audience + comparaisons dans rapports et Explorations</td>
+            <td>Éditeur visuel, segments sauvegardés applicables à <em>tous les rapports</em></td>
+            <td><em>Segment Builder</em> avancé&nbsp;: conteneurs imbriqués, séquences avant/après</td>
+          </tr>
+          <tr>
+            <th scope="row">Rapports</th>
+            <td>Rapports pré-configurés + bibliothèque personnalisable (structure encadrée)</td>
+            <td>Modules thématiques + tableau de bord en <em>widgets</em> entièrement composable</td>
+            <td>Tout se construit dans <em>Analysis Workspace</em>&nbsp;: panneaux et tables libres</td>
+          </tr>
+          <tr>
+            <th scope="row">Exploration</th>
+            <td><em>Explorations</em>&nbsp;: entonnoir, cheminement, segments qui se chevauchent</td>
+            <td>Rapports + funnels natifs, Custom Reports (plugin payant)</td>
+            <td>Workspace = liberté totale + Data Warehouse, Report Builder, API</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote r" style="--d:.4s">Terminologie <strong>officielle</strong> de chaque éditeur — synthèse issue des documentations officielles (voir références).</p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 09 · COMPARAISON VISUELLE ─────────── -->
+<section class="slide slide--visual" id="s09" data-title="Comparaison visuelle" data-kicker="08 · Comparaison visuelle">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">08 · Comparaison visuelle</p>
+      <h2 class="r" style="--d:.12s">Le même scénario, trois vocabulaires</h2>
+    </div>
+    <div class="vcard-row">
+      <article class="vcard r" style="--d:.28s">
+        <header class="vcard__head vcard__head--ga4"><span class="vcard__logo">GA4</span><h3>Google Analytics 4</h3></header>
+        <figure class="vcard__shot" data-source="support.google.com/analytics/answer/10445879">
+          <img src="assets/screenshots/ga4-traffic-acquisition.png" alt="GA4 : table d'acquisition par canal" loading="lazy" tabindex="0">
+        </figure>
+        <ul class="vcard__annot">
+          <li><b>Acquisition</b> — sessions par « channel group »</li>
+          <li><b>Engagement</b> — Engagement rate, event count</li>
+          <li><b>Conversion</b> — « Key events »</li>
+        </ul>
+      </article>
+      <article class="vcard r" style="--d:.4s">
+        <header class="vcard__head vcard__head--matomo"><span class="vcard__logo">MA</span><h3>Matomo</h3></header>
+        <figure class="vcard__shot" data-source="demo.matomo.cloud (démo officielle — exploration directe)">
+          <img src="assets/screenshots/matomo-acquisition.png" alt="Matomo : rapport Acquisition All Channels" loading="lazy" tabindex="0">
+        </figure>
+        <ul class="vcard__annot">
+          <li><b>Acquisition</b> — « All Channels » (référents)</li>
+          <li><b>Engagement</b> — Actions &amp; Events</li>
+          <li><b>Conversion</b> — « Goals » &amp; e-commerce</li>
+        </ul>
+      </article>
+      <article class="vcard r" style="--d:.52s">
+        <header class="vcard__head vcard__head--adobe"><span class="vcard__logo">Aa</span><h3>Adobe Analytics</h3></header>
+        <figure class="vcard__shot" data-source="experienceleague.adobe.com (documentation officielle)">
+          <img src="assets/screenshots/adobe-freeform.png" alt="Adobe : table Freeform avec comparaison de segments" loading="lazy" tabindex="0">
+        </figure>
+        <ul class="vcard__annot">
+          <li><b>Acquisition</b> — « Marketing Channel »</li>
+          <li><b>Engagement</b> — Visits, Page Views, ventilations</li>
+          <li><b>Conversion</b> — « Success events »</li>
+        </ul>
+      </article>
+    </div>
+    <div class="vocab r" style="--d:.66s">
+      <span class="vocab__title">Même idée, autre mot</span>
+      <div class="vocab__pill">Session <i>≈</i> Visite <i>≈</i> Visit</div>
+      <div class="vocab__pill">User <i>≈</i> Unique Visitor <i>≈</i> Unique Visitor</div>
+      <div class="vocab__pill">Key event <i>≈</i> Goal <i>≈</i> Success event</div>
+      <div class="vocab__pill">Channel group <i>≈</i> All Channels <i>≈</i> Marketing Channel</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 10 · DÉMONSTRATION PRATIQUE ─────────── -->
+<section class="slide slide--demo" id="s10" data-title="Démonstration pratique" data-kicker="09 · Démonstration">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">09 · Démonstration pratique <span class="flag flag--pratique">Réalisation pratique</span></p>
+      <h2 class="r" style="--d:.12s">Notre manipulation&nbsp;: Matomo en direct</h2>
+    </div>
+    <div class="demo-body">
+      <div class="demo-left">
+        <figure class="shot shot--main r" style="--d:.3s" data-source="demo.matomo.cloud — Acquisition › All Channels (exploration directe, 14 déc. 2026)">
+          <img src="assets/screenshots/matomo-acquisition.png" alt="Matomo : rapport All Channels avec Direct Entry, Search Engines, Campaigns et leurs visites" loading="lazy" tabindex="0">
+          <figcaption><strong>Acquisition › All Channels</strong> — démo officielle demo.matomo.cloud <span class="shot__src">Exploration directe du groupe</span></figcaption>
+        </figure>
+        <figure class="shot shot--small r" style="--d:.42s" data-source="demo.matomo.cloud — Visitors › Overview (exploration directe, 14 déc. 2026)">
+          <img src="assets/screenshots/matomo-visitors.png" alt="Matomo : aperçu des visites avec courbe et indicateurs clés" loading="lazy" tabindex="0">
+          <figcaption><strong>Visitors › Overview</strong> — démo officielle <span class="shot__src">Exploration directe du groupe</span></figcaption>
+        </figure>
+      </div>
+      <div class="demo-right">
+        <article class="dstep r" style="--d:.5s"><span class="dstep__num">1</span><div><h3>Manipulation</h3><p>Ouverture de la démo publique <strong>demo.matomo.cloud</strong> → menu <em>Acquisition › All Channels</em>, puis <em>Visitors › Overview</em> (période&nbsp;: jour, 13 déc. 2026).</p></div></article>
+        <article class="dstep r" style="--d:.6s"><span class="dstep__num">2</span><div><h3>Observation</h3><p>Canaux <em>Direct Entry, Search Engines, Campaigns, Websites, Social Networks</em> avec visites, visiteurs uniques et taux de rebond&nbsp;; période et site ajustables en un clic.</p></div></article>
+        <article class="dstep dstep--accent r" style="--d:.7s"><span class="dstep__num">3</span><div><h3>À retenir</h3><p>La logique <strong>menus thématiques + widgets</strong> de Matomo rend la lecture immédiate — là où GA4 cadre ses rapports et où Adobe laisse tout construire.</p></div></article>
+        <aside class="dnote r" style="--d:.8s"><h4>Transparence sur l'accès</h4><p><b>GA4&nbsp;:</b> accès tenté → connexion Google requise, démo explorée <em>en étude documentaire</em> (Centre d'aide officiel). <b>Adobe&nbsp;:</b> produit sous licence → <em>étude documentaire</em> (Experience League). <b>Matomo&nbsp;:</b> démo publique → <em>réalisation pratique</em>.</p></aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 11 · RÉSULTATS & LIMITES ─────────── -->
+<section class="slide slide--results" id="s11" data-title="Résultats & Limites" data-kicker="10 · Résultats">
+  <div class="slide__inner">
+    <div class="slide-head">
+      <p class="kicker r" style="--d:.05s">10 · Résultats &amp; limites</p>
+      <h2 class="r" style="--d:.12s">Ce que la comparaison révèle</h2>
+    </div>
+    <div class="res-grid">
+      <article class="res res--pos r" style="--d:.26s"><h3>Points communs</h3><p>Les trois mesurent <strong>audience, engagement, conversion</strong>&nbsp;; les trois reposent sur balise + événements, dimensions, métriques et segments.</p></article>
+      <article class="res res--mid r" style="--d:.34s"><h3>Différence majeure</h3><p><strong>GA4</strong>&nbsp;: cadre pré-configuré pensé Google&nbsp;Ads. <strong>Matomo</strong>&nbsp;: widgets simples, données possédées. <strong>Adobe</strong>&nbsp;: liberté maximale, courbe d'apprentissage forte.</p></article>
+      <article class="res res--pos r" style="--d:.42s"><h3>Spécificités notables</h3><p>GA4&nbsp;: Explorations + intégration BigQuery. Matomo&nbsp;: e-commerce &amp; RGPD natifs. Adobe&nbsp;: eVars/props et attribution personnalisée.</p></article>
+      <article class="res res--warn r" style="--d:.5s"><h3>Limites d'accès</h3><p>Démo GA4 bloquée par connexion Google&nbsp;; Adobe sans démo publique — <strong>une seule plateforme explorée en pratique</strong> (Matomo).</p></article>
+      <article class="res res--warn r" style="--d:.58s"><h3>Limites documentaires</h3><p>Captures GA4 et Adobe issues de la <strong>documentation officielle</strong>&nbsp;: interfaces réelles mais données d'illustration, non reproduites par nos manipulations.</p></article>
+      <article class="res res--mid r" style="--d:.66s"><h3>Définitions à manier</h3><p><em>Session ≠ Visite</em>, <em>Users ≠ Visiteurs uniques</em>, périmètres d'attribution différents&nbsp;: une même métrique n'est pas toujours comparable.</p></article>
+    </div>
+    <p class="verdict r" style="--d:.78s"><strong>Conclusion comparative&nbsp;:</strong> le scénario e-commerce est traité par les trois plateformes, mais <strong>la présentation des mêmes données change selon l'outil</strong> — vocabulaire, structure des rapports et degré de liberté.</p>
+  </div>
+</section>
+
+<!-- ─────────── SLIDE 12 · CONCLUSION & RÉFÉRENCES ─────────── -->
+<section class="slide slide--end" id="s12" data-title="Conclusion & Références" data-kicker="11 · Conclusion">
+  <div class="slide__inner">
+    <div class="end-grid">
+      <div class="end-left">
+        <p class="kicker r" style="--d:.05s">11 · Conclusion &amp; références</p>
+        <h2 class="r" style="--d:.12s">Réponse à la question de recherche</h2>
+        <p class="answer r" style="--d:.22s">Les trois plateformes <strong>racontent la même histoire</strong> — audience, engagement, conversion — mais avec <strong>trois langages</strong>&nbsp;: le cadre guidé de GA4, la possession et la simplicité de Matomo, la liberté d'atelier d'Adobe. Le choix dépend des <em>données</em>, des <em>ressources</em> et de la <em>souveraineté</em> attendues.</p>
+        <div class="learned r" style="--d:.32s">
+          <h3>Ce que le groupe retient</h3>
+          <ul>
+            <li>Comparer exige <strong>un scénario commun</strong> et un vocabulaire traduit.</li>
+            <li>Toute donnée a un <strong>périmètre</strong>&nbsp;: lire la définition avant le chiffre.</li>
+            <li>La documentation officielle est une <strong>source fiable</strong> quand l'accès est impossible — à condition de la signaler.</li>
+          </ul>
+        </div>
+        <div class="refs r" style="--d:.42s">
+          <h3>Références officielles</h3>
+          <ul>
+            <li><a href="https://support.google.com/analytics/answer/6367342" target="_blank" rel="noopener">Google Analytics — compte de démonstration <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://demo.matomo.cloud/" target="_blank" rel="noopener">Matomo — démo officielle en ligne <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://experienceleague.adobe.com/en/docs/analytics" target="_blank" rel="noopener">Adobe Analytics — Experience League <span aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="end-right">
+        <p class="merci r" style="--d:.5s">MERCI<br>POUR VOTRE<br><span class="merci--accent">ATTENTION</span></p>
+        <div class="end-meta r" style="--d:.62s">Bachelor — Sciences des Données<span class="sep">·</span>EST Kelâa des Sraghna<span class="sep">·</span>2026–2027</div>
+      </div>
+    </div>
+  </div>
+  <div class="deco" aria-hidden="true"><div class="deco-circle deco-circle--yellow r-deco" style="--d:.6s"></div><div class="deco-arch deco-arch--small r-deco" style="--d:.7s"></div></div>
+</section>
+
+</main>
+
+<!-- ══════════ NAVIGATION CHROME ══════════ -->
+<footer class="chrome chrome--bottom">
+  <div class="chrome__counter"><span id="slideNow">01</span><span class="counter-sep">/</span><span id="slideTotal">12</span></div>
+  <nav class="dots" id="dots" aria-label="Navigation entre les diapositives"></nav>
+  <div class="chrome__nav">
+    <button class="navbtn navbtn--prev" id="prevBtn" type="button" aria-label="Diapositive précédente">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="navbtn navbtn--next" id="nextBtn" type="button" aria-label="Diapositive suivante">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+</footer>
+
+<!-- ══════════ PRESENTER NOTES PANEL ══════════ -->
+<aside class="notes" id="notesPanel" aria-hidden="true" aria-label="Notes présentateur">
+  <div class="notes__head">
+    <span class="notes__title">Notes présentateur</span>
+    <button class="notes__close" id="notesClose" type="button" aria-label="Fermer les notes">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="notes__slide" id="notesSlide">—</div>
+  <div class="notes__body" id="notesContent"></div>
+</aside>
+
+<!-- ══════════ LIGHTBOX ══════════ -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Aperçu agrandi de la capture">
+  <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Fermer l'aperçu">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <figure class="lightbox__fig">
+    <img id="lightboxImg" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<div class="kbdhint" id="kbdHint" aria-hidden="true"><span>←</span><span>→</span> naviguer&nbsp;&nbsp;·&nbsp;&nbsp;<span>N</span> notes&nbsp;&nbsp;·&nbsp;&nbsp;<span>F</span> plein écran&nbsp;&nbsp;·&nbsp;&nbsp;<span>?</span> aide</div>
+
+<script src="js/navigation.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/presenter.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
