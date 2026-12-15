@@ -28,11 +28,16 @@
   to{opacity:1;transform:scaleY(1);transform-origin:bottom}
 }
 
-/* default state (hidden until slide active) */
-.r{opacity:0}
+/* default state: nothing to hide globally — inactive slides are hidden at the
+   slide level (.slide{opacity:0;visibility:hidden}). Children use a BACKWARDS
+   fill so the "from" state is held during their --d delay, and the finished
+   state is released to the cascade → hover transforms keep working. */
 .slide.is-active .r{
-  animation:rise .75s var(--ease-out) forwards;
+  animation-name:rise;
+  animation-duration:.75s;
+  animation-timing-function:var(--ease-out);
   animation-delay:var(--d,0s);
+  animation-fill-mode:backwards;
 }
 
 /* typographic focus for the cover */
@@ -71,19 +76,21 @@
   50%{box-shadow:0 0 0 10px rgba(243,107,53,0)}
 }
 
-.r-deco{opacity:0}
-.slide.is-active .r-deco{animation:popIn .8s var(--ease-out) forwards;animation-delay:var(--d,.4s)}
+.slide.is-active .r-deco{
+  animation-name:popIn;animation-duration:.8s;animation-timing-function:var(--ease-out);
+  animation-delay:var(--d,.4s);animation-fill-mode:backwards;
+}
 
-.slide.is-active .deco-arch{animation:popIn .8s var(--ease-out) forwards, blobMorph 14s ease-in-out 1s infinite, floatY 9s ease-in-out 1.2s infinite;animation-delay:var(--d,.4s),1.4s,1.4s}
-.slide.is-active .deco-circle{animation:popIn .8s var(--ease-out) forwards, floatY2 11s ease-in-out 1.4s infinite;animation-delay:var(--d,.5s),1.6s}
-.slide.is-active .deco-ring{animation:popIn .8s var(--ease-out) forwards, slowSpin 36s linear 1.6s infinite;animation-delay:var(--d,.6s),1.8s}
+.slide.is-active .deco-arch{animation:popIn .8s var(--ease-out) both, blobMorph 14s ease-in-out 1s infinite, floatY 9s ease-in-out 1.2s infinite;animation-delay:var(--d,.4s),1.4s,1.4s}
+.slide.is-active .deco-circle{animation:popIn .8s var(--ease-out) both, floatY2 11s ease-in-out 1.4s infinite;animation-delay:var(--d,.5s),1.6s}
+.slide.is-active .deco-ring{animation:popIn .8s var(--ease-out) both, slowSpin 36s linear 1.6s infinite;animation-delay:var(--d,.6s),1.8s}
 .slide.is-active .deco-dots,
-.slide.is-active .deco-dotgrid{animation:riseSoft .9s var(--ease-out) forwards, floatY 12s ease-in-out 1.6s infinite;animation-delay:var(--d,.7s),2s}
-.slide.is-active .deco-halfcircle{animation:riseSoft .9s var(--ease-out) forwards;animation-delay:var(--d,.6s)}
+.slide.is-active .deco-dotgrid{animation:riseSoft .9s var(--ease-out) both, floatY 12s ease-in-out 1.6s infinite;animation-delay:var(--d,.7s),2s}
+.slide.is-active .deco-halfcircle{animation:riseSoft .9s var(--ease-out) both;animation-delay:var(--d,.6s)}
 .slide.is-active .cover-title .star{animation:starSpin 6s ease-in-out 1.4s infinite}
 
 /* flow step glow on the accent card */
-.slide.is-active .flow__step--accent{animation:rise .75s var(--ease-out) forwards, pulseSoft 3.2s ease-in-out 1.6s infinite;animation-delay:var(--d,.74s),1.8s}
+.slide.is-active .flow__step--accent{animation:rise .75s var(--ease-out) both, pulseSoft 3.2s ease-in-out 1.6s infinite;animation-delay:var(--d,.74s),1.8s}
 
 /* progress bar shimmer */
 @keyframes shimmer{
@@ -102,3 +109,150 @@
   .r,.r-deco{opacity:1 !important}
   .slide{transition:none}
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   V2 — MOTION DESIGN PREMIUM
+   Transitions cinématiques par diapositive · typographie éditoriale ·
+   révélation des captures · accents décoratifs animés.
+   Implémentation 100 % CSS + WAAPI (aucune dépendance, fonctionne hors-ligne).
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── 1 · Transitions d'entrée cinématiques (varie selon la diapositive) ── */
+@keyframes entZoomIn{from{opacity:0;transform:scale(.955)}to{opacity:1;transform:scale(1)}}
+@keyframes entUp{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes entWipe{
+  from{opacity:0;clip-path:inset(4% 14% 8% 14% round 44px);transform:scale(.982)}
+  to{opacity:1;clip-path:inset(0 0 0 0 round 0);transform:none}
+}
+@keyframes entZoom{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+@keyframes entLayer{
+  from{opacity:0;transform:translateY(34px) scale(1.012);filter:saturate(.65) contrast(.96)}
+  to{opacity:1;transform:none;filter:saturate(1) contrast(1)}
+}
+
+.slide[data-anim="coverZoom"].is-active{animation:entZoomIn .82s var(--ease-out) both}
+.slide[data-anim="slideUp"].is-active{animation:entUp .72s var(--ease-out) both}
+.slide[data-anim="maskWipe"].is-active{animation:entWipe .8s var(--ease-out) both}
+.slide[data-anim="zoomSoft"].is-active{animation:entZoom .7s var(--ease-out) both}
+.slide[data-anim="layeredFade"].is-active{animation:entLayer .8s var(--ease-out) both}
+
+/* ── 2 · Typographie éditoriale ─────────────────────────────────────── */
+@keyframes titleWipe{
+  from{opacity:0;clip-path:inset(0 102% 0 0);transform:translateY(14px)}
+  to{opacity:1;clip-path:inset(0 -2% 0 0);transform:none}
+}
+@keyframes lineRise{
+  from{opacity:1;transform:translateY(115%)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes hlight{
+  from{background-size:0% 100%}
+  to{background-size:100% 100%}
+}
+
+/* titres de diapositive : balayage masqué gauche→droite */
+.slide.is-active h2.r{
+  animation-name:titleWipe;
+  animation-duration:.8s;
+  animation-timing-function:cubic-bezier(.22,.75,.28,1);
+}
+/* couverture : lignes de titre révélées depuis un masque */
+.slide.is-active .mask .cover-title__line{
+  animation-name:lineRise;
+  animation-duration:.9s;
+  animation-timing-function:cubic-bezier(.22,.75,.28,1);
+}
+/* question de recherche : concepts clés surlignés progressivement */
+.slide.is-active .question strong{animation:hlight .8s var(--ease-out) 1.05s both}
+/* MERCI : révélation ligne par ligne depuis un masque */
+.slide.is-active .merci .r{
+  animation-name:lineRise;
+  animation-duration:.85s;
+  animation-timing-function:cubic-bezier(.22,.75,.28,1);
+}
+
+/* ── 3 · Captures d'écran : révélation clip-path + zoom doux ────────── */
+@keyframes imgReveal{
+  from{opacity:0;clip-path:inset(0 100% 0 0);transform:scale(1.07)}
+  to{opacity:1;clip-path:inset(0 0 0 0);transform:scale(1)}
+}
+.slide.is-active .gimg img{
+  animation-name:imgReveal;animation-duration:.85s;animation-timing-function:var(--ease-out);
+  animation-delay:calc(var(--d,.3s) + .16s);animation-fill-mode:backwards;
+}
+.slide.is-active .shot img{
+  animation-name:imgReveal;animation-duration:.9s;animation-timing-function:var(--ease-out);
+  animation-delay:calc(var(--d,.3s) + .18s);animation-fill-mode:backwards;
+}
+.slide.is-active .vcard__shot img{
+  animation-name:imgReveal;animation-duration:.85s;animation-timing-function:var(--ease-out);
+  animation-delay:calc(var(--d,.3s) + .2s);animation-fill-mode:backwards;
+}
+/* numéros de galerie : pop ressort après la révélation de l'image */
+.slide.is-active .gnum{
+  animation-name:popIn;animation-duration:.45s;animation-timing-function:var(--ease-spring);
+  animation-delay:calc(var(--d,.3s) + .5s);animation-fill-mode:backwards;
+}
+
+/* ── 4 · Séquences spécifiques par diapositive ──────────────────────── */
+@keyframes rowIn{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+@keyframes nudgeX{0%,100%{transform:translateX(0)}45%{transform:translateX(7px)}}
+@keyframes logoIn{
+  from{opacity:0;transform:translateY(-18px) scale(.94)}
+  to{opacity:1;transform:none}
+}
+
+/* s08 — tableau : révélation progressive ligne à ligne */
+.slide.is-active .cmp tbody tr{
+  animation-name:rowIn;animation-duration:.55s;animation-timing-function:var(--ease-out);
+  animation-delay:calc(.45s + var(--i,0)*.075s);animation-fill-mode:backwards;
+}
+/* s02 / s04 — flèches de parcours : poussée dans le sens de la lecture */
+.slide.is-active .flow__arrow{
+  animation:riseSoft .5s var(--ease-out) both, nudgeX .95s ease-in-out calc(var(--d,.4s) + 1.25s) 1;
+  animation-delay:var(--d,.4s),calc(var(--d,.4s) + 1.25s);
+}
+.slide.is-active .j-arrow{
+  animation:riseSoft .5s var(--ease-out) both, nudgeX .95s ease-in-out calc(var(--d,.4s) + 1.35s) 1;
+  animation-delay:var(--d,.4s),calc(var(--d,.4s) + 1.35s);
+}
+/* s10 — numéros d'étapes : pop chronologique */
+.slide.is-active .dstep__num{
+  animation-name:popIn;animation-duration:.55s;animation-timing-function:var(--ease-spring);
+  animation-delay:calc(var(--d,.5s) + .12s);animation-fill-mode:backwards;
+}
+/* s09 — pastilles de vocabulaire : pop en cascade */
+.slide.is-active .vocab__pill:nth-child(2){animation-name:popIn;animation-duration:.5s;animation-timing-function:var(--ease-spring);animation-delay:.92s;animation-fill-mode:backwards}
+.slide.is-active .vocab__pill:nth-child(3){animation-name:popIn;animation-duration:.5s;animation-timing-function:var(--ease-spring);animation-delay:1.02s;animation-fill-mode:backwards}
+.slide.is-active .vocab__pill:nth-child(4){animation-name:popIn;animation-duration:.5s;animation-timing-function:var(--ease-spring);animation-delay:1.12s;animation-fill-mode:backwards}
+.slide.is-active .vocab__pill:nth-child(5){animation-name:popIn;animation-duration:.5s;animation-timing-function:var(--ease-spring);animation-delay:1.22s;animation-fill-mode:backwards}
+/* s09 — cartes plateforme : entrée décalée déjà via .r ; ajoute un balayage */
+.slide.is-active .vcard__head{animation:rise .75s var(--ease-out) both;animation-delay:calc(var(--d,.3s) - .05s)}
+
+/* ── 5 · Logo institutionnel : entrées dédiées ──────────────────────── */
+.slide.is-active .cover-logo{
+  animation-name:logoIn;animation-duration:.85s;animation-timing-function:var(--ease-spring);
+  animation-delay:var(--d,.14s);
+}
+.slide.is-active .end-logo{
+  animation-name:popIn;animation-duration:.8s;animation-timing-function:var(--ease-spring);
+  animation-delay:var(--d,.5s);
+}
+.chrome__logo{transition:box-shadow .3s var(--ease-out)}
+
+/* ── 6 · Accents décoratifs supplémentaires ─────────────────────────── */
+@keyframes beamSweep{
+  from{transform:scaleX(0);opacity:0}
+  30%{opacity:1}
+  to{transform:scaleX(1);opacity:1}
+}
+/* ligne de marque sous les badges plateforme */
+.plat-badge{position:relative}
+.plat-badge::after{
+  content:"";position:absolute;left:8%;right:8%;bottom:-9px;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--orange),var(--yellow));
+  transform:scaleX(0);transform-origin:left;
+}
+.slide.is-active .plat-badge::after{animation:beamSweep .7s var(--ease-out) .75s both}
+/* point de marque pulsant sur la couverture (accompagne le titre) */
+.slide--cover .star{text-shadow:0 0 0 rgba(243,107,53,0)}

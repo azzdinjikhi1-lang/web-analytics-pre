@@ -116,6 +116,37 @@
   .gcap{padding:4px 7px 5px}
   .chips-row .chip{padding:6px 10px}
   .plat-body--full{gap:10px}
+  .slide--demo .demo-right{gap:6px}
+  .slide--demo .dstep{padding:9px 15px}
+  .slide--demo .dstep p{font-size:clamp(.66rem,.9vw,.78rem);line-height:1.42}
+  .slide--demo .dnote p{font-size:clamp(.64rem,.86vw,.76rem);line-height:1.45}
+  .slide--demo .shot--main img{max-height:33vh}
+}
+
+/* ─── Logo institutionnel + bandeau équipe + meta (v2) ─── */
+@media (max-width:1180px){
+  .cover-meta{grid-template-columns:repeat(2,auto);gap:10px 30px}
+  .cover-team__names span:not(:last-child)::after{margin:0 9px}
+  .refs--cols{grid-template-columns:repeat(2,1fr);gap:6px 20px}
+  .refs__cat a{font-size:.6rem}
+}
+@media (max-width:980px){
+  .chrome__logo{height:22px}
+  .cover-meta{grid-template-columns:repeat(2,auto)}
+  .cover-logo img{height:44px}
+  .end-logo img{height:44px}
+  .merci .mask{display:inline-block}
+}
+@media (max-width:640px){
+  .chrome__logo{height:20px;padding:2px 5px}
+  .cover-logo img{height:38px;padding:6px 10px;border-radius:11px}
+  .cover-meta{grid-template-columns:1fr;gap:10px}
+  .end-logo img{height:40px}
+  .cover-team{gap:8px}
+  /* clôture : liste de références complète → diapositive déroulante sur mobile */
+  .slide--end{overflow-y:auto}
+  .slide--end .slide__inner{justify-content:flex-start;padding-top:56px}
+  .refs__cat a{font-size:.56rem}
 }
 
 /* print — never triggered in presentation mode */

@@ -109,5 +109,7 @@ Environnement : `analytics.google.com` — compte de démonstration officiel (Go
 - **Diapositive 06 (Matomo)** : galerie 3×2 des captures 5–10.
 - **Diapositive 07 (Adobe)** : galerie 4×2 des captures 11–18 (badge « Étude documentaire » conservé).
 - **Diapositive 09 (Comparaison visuelle)** : une capture représentative par plateforme (2, 5 et 11).
-- **Diapositive 10 (Démonstration)** : preuves de manipulation (captures 5 et 10) + encadré de transparence mis à jour.
+- **Diapositive 10 (Démonstration)** : preuves de manipulation des DEUX plateformes explorées — capture 5 (Matomo Channel Types) + capture 2 (GA4 Traffic acquisition) — avec les 4 étapes Action réalisée / Rapport consulté / Observation / Interprétation et l'encadré de transparence.
 - Les captures de la vague 1 (§1–§3) restent disponibles dans `assets/screenshots/` comme archives de la première exploration.
+- **Logo institutionnel** : `assets/logos/logo-estk.jpg` (fourni par le groupe, utilisé tel quel — sans recolorisation — sur les diapositives 1 et 12 + signature d'en-tête).
+- **Mise à jour académique (audit v2)** : nuance ajoutée — les environnements Matomo Cloud et On-Premise n'offrent pas les mêmes fonctions à conditions identiques (Funnels et rapports personnalisés = extensions premium) ; la conformité RGPD dépend de la configuration et du contexte ; les key events GA4 sont des événements sélectionnés (comptage par événement ou par session configurable).

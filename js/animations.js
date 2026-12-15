@@ -16,7 +16,7 @@
     const slide = e.detail.slide;
 
     /* Safari sometimes skips CSS animations on class re-add — force reflow */
-    slide.querySelectorAll('.r, .r-deco').forEach((el) => {
+    slide.querySelectorAll('.r, .r-deco, .gimg img, .shot img, .vcard__shot img').forEach((el) => {
       el.style.animation = 'none';
       void el.offsetHeight;
       el.style.animation = '';

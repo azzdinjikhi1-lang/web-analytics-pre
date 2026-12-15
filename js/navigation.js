@@ -41,7 +41,7 @@
 
     oldSlide.classList.remove('is-active');
     oldSlide.classList.add('is-leaving');
-    window.setTimeout(() => oldSlide.classList.remove('is-leaving'), 620);
+    window.setTimeout(() => oldSlide.classList.remove('is-leaving'), 740);
 
     /* Force reflow so the entering slide restarts its CSS animations */
     void newSlide.offsetWidth;
@@ -51,7 +51,7 @@
     current = target;
     updateChrome();
     document.dispatchEvent(new CustomEvent('slidechange', { detail: { index: current, slide: newSlide } }));
-    window.setTimeout(() => { isAnimating = false; }, 500);
+    window.setTimeout(() => { isAnimating = false; }, 620);
   }
 
   function updateChrome() {
@@ -95,8 +95,6 @@
         e.preventDefault(); next(); break;
       case 'ArrowUp':
         e.preventDefault(); prev(); break;
-      case 'n': case 'N':
-        document.dispatchEvent(new CustomEvent('toggle-notes')); break;
       case 'f': case 'F':
         document.dispatchEvent(new CustomEvent('toggle-fullscreen')); break;
       case 'Escape':
