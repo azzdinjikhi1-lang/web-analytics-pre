@@ -52,36 +52,36 @@
       title: 'Google Analytics 4',
       oral: [
         'Positionner GA4 : le standard du marché, pensé autour de l\u2019événement — chaque interaction (page_view, click, purchase) est un événement avec des paramètres.',
-        'Commenter la capture principale : le « Reports snapshot » est la vue d\u2019ensemble qui résume audience et engagement en cartes.',
-        'Commenter la capture secondaire : « Traffic acquisition » croise chaque canal (Direct, Organic Search…) avec Users, Sessions, Engagement rate.',
+        'Annoncer la nouveauté : le compte de démonstration officiel Google (Google Merchandise Store) nous a donné un accès direct à une interface GA4 réelle — période 7–13 déc. 2026.',
+        'Dérouler la galerie : Accueil (27 K utilisateurs actifs, sessions, key events), Traffic acquisition (sessions par groupe de canaux), Pages and screens (vues par page), Ecommerce purchases (produits et revenu).',
         'Expliquer les key events : n\u2019importe quel événement peut être marqué « clé » et devenir une conversion.'
       ],
       vocab: ['Événement (event)', 'Paramètre d\u2019événement', 'Key event = conversion', 'Dimension « session default channel group »', 'Data stream (flux de données)'],
-      shot: 'Captures issues du Centre d\u2019aide officiel Google (étude documentaire) : interface réelle de GA4, données d\u2019illustration de Google. Notre accès direct à la démo Google Merchandise Store était bloqué par la connexion Google.',
+      shot: 'Galerie de 4 captures RÉALISÉES PAR LE GROUPE dans le compte de démonstration officiel GA4 — Google Merchandise Store (réalisation pratique, période 7–13 déc. 2026). Cliquez pour agrandir, flèches ←/→ pour naviguer.',
       transition: 'Passons à l\u2019alternative open source que nous avons pu manipuler directement : Matomo.'
     },
     s06: {
       title: 'Matomo Analytics',
       oral: [
         'Positionner Matomo : plateforme open source, auto-hébergeable — la donnée appartient à l\u2019organisation, argument RGPD fort.',
-        'Commenter le dashboard : chaque widget (visites temps réel, carte des visiteurs, canaux) peut être déplacé ou retiré.',
-        'Commenter Goals › Overview : chaque objectif a son taux de conversion et son revenu ; l\u2019e-commerce ajoute commandes et paniers abandonnés.',
+        'Dérouler la galerie de 6 captures : Acquisition › Channel Types (moteurs, sites, direct, campagnes), Comportement › Pages, puis les 3 rapports d\u2019événements (catégories, actions, noms) et l\u2019e-commerce.',
+        'Commenter l\u2019e-commerce : évolution sur la période, taux de conversion (7,45 %), revenu (~25 949 $) et objectif commande — chaque chiffre est lisible dans la capture agrandie.',
         'Souligner le vocabulaire : Matomo dit « Visite » là où GA4 dit « Session ».'
       ],
       vocab: ['Visite (vs Session)', 'Widget', 'Goal', 'E-commerce : addOrder, panier abandonné', 'Auto-hébergement'],
-      shot: 'Captures REALISÉES PAR LE GROUPE sur la démo publique officielle demo.matomo.cloud (réalisation pratique), site « Médiathèque Lumière », données de démonstration de Matomo.',
+      shot: 'Galerie de 6 captures RÉALISÉES PAR LE GROUPE sur la démo publique officielle demo.matomo.cloud (réalisation pratique, semaine au 8 déc. 2026) : Channel Types, Pages, Event Categories / Actions / Names, e-commerce.',
       transition: 'Troisième plateforme : Adobe Analytics, l\u2019outil des grandes organisations.'
     },
     s07: {
       title: 'Adobe Analytics',
       oral: [
         'Positionner Adobe Analytics : réservé aux clients licenciés (Experience Cloud), orienté grandes entreprises.',
-        'Commenter la capture Workspace : à gauche le rail de composants (Dimensions, Metrics, Segments, Date ranges) — tout se glisse-dépose dans le canevas.',
-        'Commenter la table Freeform : plusieurs segments comparés en colonnes (Visits, Mobile Customers, Online Orders) — l\u2019analyse est construite à la main.',
+        'Dérouler la galerie de 8 captures documentaires : vue d\u2019ensemble de l\u2019interface Workspace, panneau Composants, types de segments, aperçu des dimensions, périodes (date ranges), annotations, dictionnaire de données, métrique calculée.',
+        'Insister sur la logique : tout se construit à la main dans le canevas — composants glissés-déposés dans des tables Freeform et visualisations.',
         'Expliquer eVars/props : variables de conversion à persistance réglable / variables de trafic — une granularité que GA4 et Matomo n\u2019exposent pas ainsi.'
       ],
       vocab: ['Analysis Workspace', 'Freeform table', 'eVar / prop', 'Success event', 'Segment (conteneurs Visiteur / Visite / Hit)'],
-      shot: 'Captures issues d\u2019Adobe Experience League (étude documentaire) : interface réelle, données de démonstration Adobe. Aucune démo publique interactive n\u2019existe.',
+      shot: 'Galerie de 8 captures issues d\u2019Adobe Experience League (étude documentaire — produit sous licence, aucune démo publique) : interfaces réelles, données de démonstration Adobe.',
       transition: 'Trois plateformes, trois philosophies — mettons-les maintenant face à face.'
     },
     s08: {
@@ -103,19 +103,19 @@
         'Insister : les concepts convergent, les vocabulaires et les interfaces divergent — c\u2019est le cœur de notre question de recherche.'
       ],
       vocab: ['Mapping de vocabulaire', 'Channel group / All Channels / Marketing Channel'],
-      shot: 'GA4 : Centre d\u2019aide Google (documentaire). Matomo : démo officielle explorée par le groupe (pratique). Adobe : Experience League (documentaire).',
+      shot: 'Une capture représentative par plateforme : GA4 Traffic acquisition (compte de démonstration officiel — pratique), Matomo Channel Types (démo publique — pratique), Adobe Analysis Workspace (Experience League — documentaire).',
       transition: 'Voyons maintenant concrètement ce que le groupe a manipulé.'
     },
     s10: {
       title: 'Démonstration pratique',
       oral: [
-        'Décrire la manipulation réelle : ouverture de demo.matomo.cloud (démo officielle), navigation menu Acquisition › All Channels puis Visitors › Overview, période « jour — 13 déc. 2026 ».',
-        'Observation : les canaux (Direct Entry, Search Engines, Campaigns, Websites, Social Networks) avec visites, visiteurs uniques, taux de rebond — lecture immédiate.',
-        'Takeaway : la logique menus + widgets de Matomo rend l\u2019analyse accessible ; à contraster avec GA4 (rapports cadrés) et Adobe (tout construire).',
-        'Transparence : GA4 a été tenté en direct — connexion Google requise, donc étude documentaire ; Adobe sans démo publique — étude documentaire.'
+        'Décrire les deux manipulations réelles : demo.matomo.cloud (Acquisition › Channel Types, Comportement › Pages, Événements, E-commerce — semaine au 8 déc. 2026) et le compte de démonstration officiel GA4 (Accueil, Traffic acquisition, Ecommerce purchases — 7–13 déc. 2026).',
+        'Observation : canaux (Search Engines, Websites, Direct Entry, Campaigns) avec visites et taux de rebond ; événements détaillés en catégories / actions / noms ; produits e-commerce avec revenu.',
+        'Takeaway : la logique menus + widgets de Matomo et les rapports cadrés de GA4 rendent la lecture immédiate ; à contraster avec Adobe où tout se construit à la main.',
+        'Transparence : GA4 et Matomo explorés en direct (réalisation pratique) ; Adobe sans démo publique — étude documentaire.'
       ],
       vocab: ['Réalisation pratique vs Étude documentaire', 'Période d\u2019analyse', 'Taux de rebond (bounce rate)'],
-      shot: 'Captures réalisées par le groupe sur demo.matomo.cloud (pratique) ; l\u2019encadré noir rappelle honnêtement les limites d\u2019accès.',
+      shot: 'Preuves de la manipulation : Channel Types + e-commerce Matomo (captures du groupe). Les galeries des diapositives 5 et 6 contiennent les 10 autres captures pratiques.',
       transition: 'Ce mélange pratique / documentaire structure nos résultats et leurs limites.'
     },
     s11: {
@@ -123,7 +123,7 @@
       oral: [
         'Points communs : les trois couvrent audience, engagement, conversion avec balise + événements + segments.',
         'Différences : philosophie d\u2019interface (rapports cadrés / widgets / atelier libre) et possession des données.',
-        'Limites : accès pratique limité à Matomo ; captures GA4/Adobe issues de la documentation officielle ; définitions non identiques (Session ≠ Visite) — une même métrique n\u2019est pas toujours comparable.',
+        'Limites : Adobe sans démo publique (documentation uniquement) ; deux plateformes explorées en pratique — GA4 via le compte de démonstration officiel, Matomo via la démo publique ; définitions non identiques (Session ≠ Visite) — une même métrique n\u2019est pas toujours comparable.',
         'Conclusion comparative : la présentation des mêmes données change selon l\u2019outil.'
       ],
       vocab: ['Vocabulaire éditeur', 'Périmètre de mesure', 'Comparabilité des métriques'],

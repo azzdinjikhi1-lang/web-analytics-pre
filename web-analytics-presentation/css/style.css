@@ -762,6 +762,80 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.02;letter-spacing:-.015em
 .lightbox__close:hover{transform:rotate(90deg);background:var(--yellow);color:var(--black)}
 .lightbox__close svg{width:20px;height:20px}
 
+/* ═══════════ GALERIES PLATEFORMES — captures du groupe ═══════════ */
+.plat-body--gal{grid-template-columns:1.72fr 1fr}
+.plat-body--full{display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px)}
+.pgal{display:grid;gap:clamp(9px,1.3vw,15px);min-width:0;min-height:0;align-content:start}
+.pgal--2x2{grid-template-columns:repeat(2,1fr)}
+.pgal--3x2{grid-template-columns:repeat(3,1fr)}
+.pgal--4x2{grid-template-columns:repeat(4,1fr)}
+.gcell{
+  position:relative;display:flex;flex-direction:column;min-width:0;margin:0;
+  background:var(--white);border:2px solid var(--black);border-radius:var(--radius-sm);
+  overflow:hidden;box-shadow:5px 5px 0 rgba(32,32,32,.14);
+  transition:transform .28s var(--ease-out),box-shadow .28s var(--ease-out);
+}
+.gcell:hover,.gcell:focus-within{transform:translateY(-5px);box-shadow:7px 15px 30px rgba(32,32,32,.2),5px 5px 0 var(--yellow)}
+.gimg{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--gray),var(--white) 60%)}
+.gimg img{
+  display:block;width:100%;height:clamp(104px,15.5vh,148px);object-fit:contain;
+  cursor:zoom-in;transition:transform .35s var(--ease-out);background:var(--white);
+}
+.gcell:hover .gimg img,.gcell img:focus-visible{transform:scale(1.05)}
+.gnum{
+  position:absolute;top:0;left:0;z-index:2;
+  font-family:var(--font-mono);font-size:.56rem;font-weight:700;letter-spacing:.08em;
+  background:var(--black);color:var(--yellow);padding:2px 8px;border-radius:0 0 9px 0;
+}
+.gcap{
+  font-size:clamp(.58rem,.72vw,.68rem);line-height:1.3;color:var(--dgray);
+  padding:5px 8px 6px;border-top:1.5px solid rgba(32,32,32,.12);
+}
+.gcap strong{color:var(--black);font-size:.98em}
+.gcap__src{display:block;font-family:var(--font-mono);font-size:.86em;letter-spacing:.02em;color:var(--dgray);opacity:.8;margin-top:2px}
+.ghint{
+  font-family:var(--font-mono);font-size:.6rem;letter-spacing:.06em;color:var(--dgray);
+  border:1.5px dashed rgba(32,32,32,.3);border-radius:var(--radius-sm);
+  padding:8px 12px;background:rgba(255,253,246,.6);
+}
+.ghint b{color:var(--orange)}
+.chips-row{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(7px,1vw,12px)}
+.chips-row .chip{flex-direction:row;align-items:baseline;gap:8px;padding:8px 12px}
+.chips-row .chip strong{font-size:clamp(.68rem,.88vw,.8rem);white-space:nowrap}
+.chips-row .chip span{font-size:clamp(.62rem,.82vw,.74rem)}
+
+/* ─── Lightbox : navigation, compteur, plein écran ─── */
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(255,253,246,.12);color:var(--white);
+  border:1.5px solid rgba(255,253,246,.3);
+  display:grid;place-items:center;
+  transition:background .25s,color .25s,border-color .25s,transform .25s var(--ease-spring);
+}
+.lb-nav:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow);transform:translateY(-50%) scale(1.08)}
+.lb-nav--prev{left:26px}
+.lb-nav--next{right:26px}
+.lb-nav svg{width:22px;height:22px}
+.lb-tools{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;
+  background:rgba(32,32,32,.78);border:1.5px solid rgba(255,253,246,.22);
+  border-radius:var(--radius-pill);padding:7px 16px;
+}
+.lb-count{font-family:var(--font-mono);font-size:.72rem;font-weight:700;letter-spacing:.1em;color:var(--yellow)}
+.lb-fs{
+  width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,253,246,.12);color:var(--white);
+  transition:background .25s,color .25s,transform .25s var(--ease-spring);
+}
+.lb-fs:hover{background:var(--orange);color:var(--white);transform:scale(1.1)}
+.lb-fs svg{width:14px;height:14px}
+@keyframes lbFade{from{opacity:.35;transform:scale(.965)}to{opacity:1;transform:scale(1)}}
+.lightbox__fig img.lb-swap{animation:lbFade .38s var(--ease-out)}
+.lightbox:fullscreen{background:#202020}
+.lightbox:fullscreen .lightbox__fig img{max-height:92vh}
+
 /* ═══════════ KEYBOARD HINT ═══════════ */
 .kbdhint{
   position:fixed;bottom:74px;left:50%;transform:translateX(-50%);z-index:50;

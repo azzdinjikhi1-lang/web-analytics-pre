@@ -2,13 +2,22 @@
 (function () {
   'use strict';
 
-  /* ─────────── LIGHTBOX (screenshot viewer) ─────────── */
+  /* ─────────── LIGHTBOX (screenshot viewer + gallery navigation) ─────────── */
   const lightbox = document.getElementById('lightbox');
   const lbImg = document.getElementById('lightboxImg');
   const lbCap = document.getElementById('lightboxCap');
   const lbClose = document.getElementById('lightboxClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const lbCount = document.getElementById('lbCount');
+  const lbFull = document.getElementById('lbFull');
 
-  function openLightbox(img) {
+  let lbList = [];
+  let lbIndex = 0;
+
+  function lbRender() {
+    const img = lbList[lbIndex];
+    if (!img) return;
     const figure = img.closest('figure') || img.closest('.vcard__shot');
     const captionEl = figure ? figure.querySelector('figcaption') : null;
     const source = figure ? (figure.dataset.source || '') : '';
@@ -20,6 +29,23 @@
     lbCap.innerHTML = capTitle +
       (source ? '<br><span style="opacity:.75">Source&nbsp;: ' + source + '</span>' : '') +
       (alt && !capTitle ? '<br>' + alt : '');
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+    lbImg.classList.remove('lb-swap');
+    void lbImg.offsetWidth;
+    lbImg.classList.add('lb-swap');
+  }
+
+  function lbGo(step) {
+    if (!lbList.length) return;
+    lbIndex = (lbIndex + step + lbList.length) % lbList.length;
+    lbRender();
+  }
+
+  function openLightbox(img) {
+    const slide = img.closest('.slide');
+    lbList = Array.from((slide || document).querySelectorAll('.shot img, .gcell img, .vcard__shot img'));
+    lbIndex = Math.max(0, lbList.indexOf(img));
+    lbRender();
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -29,17 +55,47 @@
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
-  document.querySelectorAll('.shot img, .vcard__shot img').forEach((img) => {
+  document.querySelectorAll('.shot img, .gcell img, .vcard__shot img').forEach((img) => {
     img.addEventListener('click', () => openLightbox(img));
     img.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(img); }
     });
   });
   lbClose.addEventListener('click', closeLightbox);
+  lbPrev.addEventListener('click', () => lbGo(-1));
+  lbNext.addEventListener('click', () => lbGo(1));
+  lbImg.addEventListener('dblclick', () => lbFull.click());
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('ui-escape', closeLightbox);
+
+  /* Lightbox ouvert : les flèches naviguent entre les captures (phase de
+     capture → la navigation du deck ne change pas de diapositive) */
+  document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar') {
+      e.preventDefault(); e.stopPropagation(); lbGo(1);
+    } else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') {
+      e.preventDefault(); e.stopPropagation(); lbGo(-1);
+    } else if (k === 'Home') {
+      e.preventDefault(); e.stopPropagation(); lbIndex = 0; lbRender();
+    } else if (k === 'End') {
+      e.preventDefault(); e.stopPropagation(); lbIndex = lbList.length - 1; lbRender();
+    }
+  }, true);
+
+  /* Plein écran de la capture ouverte (bouton ou double-clic sur l'image) */
+  lbFull.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      (lightbox.requestFullscreen || function () {}).
+        call(lightbox).catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  });
 
   /* ─────────── FULLSCREEN ─────────── */
   const fsBtn = document.getElementById('fullscreenToggle');

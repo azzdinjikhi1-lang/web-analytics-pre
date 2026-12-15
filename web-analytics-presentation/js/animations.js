@@ -31,7 +31,7 @@
     });
 
     /* Screenshot cards: gentle settle-in is CSS; add parallax-free shine */
-    slide.querySelectorAll('.shot img').forEach((img) => {
+    slide.querySelectorAll('.shot img, .gcell img').forEach((img) => {
       img.animate(
         [{ filter: 'saturate(.7) contrast(.95)' }, { filter: 'saturate(1) contrast(1)' }],
         { duration: 1100, easing: 'ease-out', fill: 'both', delay: 250 }
